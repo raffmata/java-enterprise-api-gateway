@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <rect width="960" height="440" fill="#0f172a" rx="12"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Enterprise API Resilience &amp; Outbox Gateway (Java / Spring Boot)</text>
+  <text x="40" y="74" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Idempotent REST API • Redis Replay Guard • PostgreSQL &amp; MySQL Outbox • RabbitMQ DLQ • GitHub Actions CI</text>
+
+  <!-- Client -->
+  <rect x="40" y="130" width="160" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="120" y="166" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">API Client</text>
+  <text x="120" y="190" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">POST /v1/transactions</text>
+  <text x="120" y="210" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Header: Idempotency-Key</text>
+
+  <line x1="200" y1="185" x2="245" y2="185" stroke="#38bdf8" stroke-width="2.5"/>
+  <polygon points="245,179 257,185 245,191" fill="#38bdf8"/>
+
+  <!-- Redis Gate -->
+  <rect x="259" y="120" width="190" height="130" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+  <text x="354" y="152" text-anchor="middle" fill="#fb7185" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Redis Idempotency</text>
+  <text x="354" y="176" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">SHA-256 Payload Check</text>
+  <text x="354" y="196" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Same Hash -&gt; 200 Replay</text>
+  <text x="354" y="214" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Mismatch -&gt; 409 Conflict</text>
+  <text x="354" y="232" text-anchor="middle" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="11">New Key -&gt; Process</text>
+
+  <line x1="449" y1="185" x2="494" y2="185" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="494,179 506,185 494,191" fill="#34d399"/>
+
+  <!-- PostgreSQL / MySQL Outbox -->
+  <rect x="508" y="120" width="200" height="130" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="608" y="152" text-anchor="middle" fill="#818cf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">PostgreSQL / MySQL</text>
+  <text x="608" y="176" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">Atomic Persistence:</text>
+  <text x="608" y="196" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">1. api_transactions</text>
+  <text x="608" y="214" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">2. outbox_events (PENDING)</text>
+  <text x="608" y="232" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Zero Lost Events on Crash</text>
+
+  <!-- Arrow to RabbitMQ -->
+  <line x1="708" y1="160" x2="758" y2="140" stroke="#fbbf24" stroke-width="2.5"/>
+  <polygon points="754,135 768,136 759,146" fill="#fbbf24"/>
+
+  <rect x="770" y="100" width="155" height="90" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="847" y="132" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">RabbitMQ Broker</text>
+  <text x="847" y="154" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">Topic Routing</text>
+  <text x="847" y="172" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">transactions.accepted.*</text>
+
+  <!-- DLQ -->
+  <rect x="770" y="220" width="155" height="90" rx="10" fill="#2a151c" stroke="#f43f5e" stroke-width="2"/>
+  <text x="847" y="252" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Dead-Letter Queue</text>
+  <text x="847" y="274" text-anchor="middle" fill="#ffe4e6" font-family="Segoe UI, Arial, sans-serif" font-size="11">After 3 Relay Retries</text>
+  <text x="847" y="292" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, Arial, sans-serif" font-size="11">Manual Audit / Replay</text>
+
+  <line x1="708" y1="215" x2="758" y2="255" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,4"/>
+  <polygon points="760,249 767,262 752,259" fill="#f43f5e"/>
+
+  <!-- Footer -->
+  <rect x="40" y="330" width="668" height="60" rx="8" fill="#111827" stroke="#334155"/>
+  <text x="58" y="355" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Author: Rafael Mata Almanza — Senior Backend &amp; API Architect</text>
+  <text x="58" y="375" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">Java 17 • Spring Boot 3.3 • PostgreSQL &amp; MySQL DDL • Redis • RabbitMQ • MockMvc Integration Suite</text>
+</svg>
